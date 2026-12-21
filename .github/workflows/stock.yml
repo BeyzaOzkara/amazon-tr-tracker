@@ -1,0 +1,47 @@
+name: Amazon TR stock
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Choose a run
+        options: [telegram-test, check-only, monitor]
+        default: telegram-test
+permissions:
+  contents: write
+concurrency: amazon-tr-stock
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - run: python3 -m unittest
+        id: tests
+      - name: Check product or test Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$MODE" in
+            telegram-test) python3 tracker.py --test ;;
+            check-only) python3 tracker.py --check-only ;;
+            *) python3 tracker.py ;;
+          esac
+      - name: Remember changes
+        if: always() && steps.tests.outcome == 'success'
+        run: |
+          for file in stock-*.txt price-*.csv; do
+            if test -f "$file"; then git add -- "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Update Amazon TR watchlist"
+            git push origin HEAD
+          fi
