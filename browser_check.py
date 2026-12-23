@@ -1,9 +1,10 @@
-"""Read-only Chromium trial. No credentials or tracker state required."""
+"""Playwright monitor. Read-only unless --monitor is supplied."""
+import argparse
 import os
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, TimeoutError as BrowserTimeout
-from tracker import BASE, ITEMS, classify, reject_challenge
+from tracker import BASE, ITEMS, classify, reject_challenge, monitor
 
 
 def read_page(page, asin, mode):
@@ -26,25 +27,23 @@ def read_page(page, asin, mode):
 
 
 def main():
-    failed = 0
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--monitor", action="store_true")
+    args = parser.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel=os.getenv("PW_CHANNEL") or None)
         context = browser.new_context(locale="tr-TR")
-        for asin, (_, mode, _) in ITEMS.items():
+        def read(asin):
             page = context.new_page()
             try:
-                result = read_page(page, asin, mode)
-                label = f"{result / 100:.2f} TL" if isinstance(result, int) else result
-                print(f"::notice::{asin} {label}", flush=True)
-            except Exception as exc:
-                failed += 1
-                reason = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
-                print(f"::error::{asin} {reason}", flush=True)
+                return read_page(page, asin, ITEMS[asin][1])
             finally:
                 page.close()
-        browser.close()
-    if failed:
-        raise SystemExit(f"{failed} of {len(ITEMS)} checks failed")
+
+        try:
+            monitor(dry=not args.monitor, reader=read)
+        finally:
+            browser.close()
 
 
 if __name__ == "__main__":

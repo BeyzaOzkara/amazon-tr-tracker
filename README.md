@@ -1,8 +1,8 @@
 # The Hunger Games · Amazon Türkiye
 
-Runs one Python 3.11+ standard-library job for all four Deluxe HB editions.
+GitHub Actions uses Python 3.11 and Playwright with Chrome for all products in watchlist.json.
 Stock alerts cover The Hunger Games (0702332984), Catching Fire (0702332992) and The Ballad of Songbirds and Snakes (0702333018).
-Mockingjay (070233300X) sends the first observed main offer price and each increase or decrease. History is in price-070233300X.csv in UTC and kuruş (100 per TL). Missing prices preserve the last value. Shipping is excluded. No installation required.
+Mockingjay (070233300X) sends the first observed main offer price and each increase or decrease. History is in price-070233300X.csv in UTC and kuruş (100 per TL). Missing prices preserve the last value. Shipping is excluded. GitHub installs Playwright automatically.
 
 ## Add products
 
@@ -14,7 +14,7 @@ Alternatively edit watchlist.json directly on GitHub. Add an object inside the a
 {"name": "Mockingjay Deluxe HB", "url": "070233300X", "alert": "price", "target_tl": 1500}
 ```
 
-A target alerts on the first available offer at or below the ceiling, then waits for a higher price or confirmed unavailability before alerting again. Changing the target starts a fresh comparison. Omit target_tl for every price change. Use "alert": "stock" without target_tl for availability only. One rule per ASIN. Unknown pages never reset a target. Check-only logs amounts in kuruş. Long watchlists can exceed the schedule interval.
+A target alerts on the first available offer at or below the ceiling, then waits for a higher price or confirmed unavailability before alerting again. Changing the target starts a fresh comparison. Omit target_tl for every price change. Use "alert": "stock" without target_tl for availability only. One rule per ASIN. Unknown pages never reset a target. Browser checks log amounts in TL. Long watchlists can exceed the schedule interval.
 
 ## Set up
 
@@ -30,13 +30,13 @@ To restrict stock alerts to Amazon, set the Actions repository variable AMAZON_O
 
 Monitor mode records the first failed check per product in monitor-health.json. A further failure after 30 minutes triggers one Telegram warning per affected book, grouped when possible. A successful check resets that book. Delivery requires working Telegram secrets, scheduled runs and permission to push state. Check-only leaves all files unchanged.
 
-HTTP 502/503/504 get one delayed retry unless a challenge or extended Retry-After prevents it. CAPTCHA, unexpected redirects and unknown pages preserve the last known stock and price. Preorders are excluded from stock alerts.
+The scheduled monitor and check-only use one browser navigation per product. Failed listings wait until the next run. CAPTCHA, unexpected redirects and unknown pages preserve the last known stock and price. Preorders are excluded from stock alerts.
 
 ## Behavior and limits
 
 The first confirmed available result alerts immediately. Further alerts require a confirmed unavailable result in between. A failed send leaves the state unchanged for retry. State changes commit stock-<ASIN>.txt and price history to the default branch. Failed pushes may cause duplicate alerts.
 
-Successful items are saved even if another fails. An unknown page, HTTP error or blocked request fails the run without changing state. Enable GitHub Actions failure notifications and check the run history. If Amazon consistently rejects GitHub runners, disable the workflow and try python tracker.py --check-only locally. Check Amazon's current terms before running automated checks. No block bypass is included.
+Successful items are saved even if another fails. A partial browser result produces warnings. A green run may have skipped products. All checks failing or a notification or state update error fails the job. Enable GitHub Actions failure notifications and check the run history. If Amazon consistently rejects GitHub runners, disable the workflow and try python tracker.py --check-only locally. Check Amazon's current terms before running automated checks. No block bypass is included.
 
 Only the main public offer is checked, with no price or seller filter by default. Delivery location, other offers and signed-in availability may differ. Brief restocks can be missed. GitHub may delay or skip scheduled runs. Change cron to '17 * * * *' for hourly checks.
 

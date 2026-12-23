@@ -211,24 +211,31 @@ def track_failures(errors):
         HEALTH.write_text(json.dumps(current, indent=2) + "\n")
 
 
-def monitor(dry):
+def monitor(dry, reader=None):
     errors = {}
+    failed_update = False
     for asin, (name, mode, target) in ITEMS.items():
+        updating = False
         try:
-            result = check(asin)
-            print(asin, name, result, "kurus" if isinstance(result, int) else "")
+            result = (reader or check)(asin)
+            label = f"{result / 100:.2f} TL" if isinstance(result, int) else result
+            print(f"::notice::{asin} {label}", flush=True)
             if not dry:
+                updating = True
                 if mode == "stock":
                     update(result, Path(f"stock-{asin}.txt"), asin)
                 else:
                     amount = result if isinstance(result, int) else None
                     record_price(amount, Path(f"price-{asin}.csv"), asin, target)
         except Exception as exc:
-            print(asin, str(exc))
+            failed_update |= updating
             errors[asin] = str(exc) if isinstance(exc, (ValueError, HTTPError, RuntimeError)) else type(exc).__name__
+            level = "error" if updating else "warning"
+            print(f"::{level}::{asin} {errors[asin]}", flush=True)
+    print(f"{len(ITEMS) - len(errors)}/{len(ITEMS)} products checked successfully")
     if not dry:
         track_failures(errors)
-    if errors:
+    if errors and (failed_update or len(errors) == len(ITEMS) or reader is None):
         raise SystemExit("Failed checks: " + ", ".join(errors))
 
 

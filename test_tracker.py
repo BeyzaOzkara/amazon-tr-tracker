@@ -18,6 +18,31 @@ BUY = '<input id="add-to-cart-button">'
 
 @patch.dict(t.ITEMS, validate([dict(url=x, alert="stock") for x in (A, "0702332992", "0702333018")] + [dict(url=P, alert="price")]), clear=True)
 class Tests(unittest.TestCase):
+    @patch("tracker.notify")
+    def test_browser_partial_state(self, send):
+        from contextlib import chdir
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as folder, chdir(folder):
+            old = Path(f"stock-{A}.txt")
+            old.write_text("in")
+            read = Mock(side_effect=[ValueError("CAPTCHA"), "in", "out", 12300])
+            t.monitor(False, reader=read)
+            self.assertEqual(read.call_count, 4)
+            self.assertEqual(old.read_text(), "in")
+            self.assertTrue(Path(f"price-{P}.csv").exists())
+            self.assertEqual(send.call_count, 2)
+            self.assertEqual(list(t.json.loads(t.HEALTH.read_text())), [A])
+
+    @patch("tracker.notify")
+    def test_browser_read_only(self, send):
+        from contextlib import chdir
+        with tempfile.TemporaryDirectory() as folder, chdir(folder):
+            t.monitor(True, reader=lambda asin: 12300 if asin == P else "in")
+            with self.assertRaises(SystemExit):
+                t.monitor(True, reader=lambda asin: self.fail("blocked"))
+            self.assertEqual(list(Path(".").iterdir()), [])
+            send.assert_not_called()
+
     @patch('tracker.time.sleep')
     @patch('tracker.fetch')
     def test_retry(self, fetch, sleep):
