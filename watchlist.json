@@ -1,0 +1,7 @@
+[
+  {"name": "The Hunger Games Deluxe HB", "url": "https://www.amazon.com.tr/dp/0702332984", "alert": "stock"},
+  {"name": "Catching Fire Deluxe HB", "url": "https://www.amazon.com.tr/dp/0702332992", "alert": "stock"},
+  {"name": "The Ballad of Songbirds and Snakes Deluxe HB", "url": "https://www.amazon.com.tr/dp/0702333018", "alert": "stock"},
+  {"name": "Mockingjay Deluxe HB", "url": "https://www.amazon.com.tr/dp/070233300X", "alert": "price"},
+  {"name": "The Hunger Games Deluxe", "url": "https://www.amazon.com.tr/dp/0702342386", "alert": "price", "target_tl": "1000"}
+]

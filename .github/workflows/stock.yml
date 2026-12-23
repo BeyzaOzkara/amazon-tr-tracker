@@ -15,7 +15,7 @@ concurrency: amazon-tr-stock
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,6 +27,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MODE: ${{ inputs.mode }}
+          AMAZON_ONLY: ${{ vars.AMAZON_ONLY }}
         run: |
           case "$MODE" in
             telegram-test) python3 tracker.py --test ;;
@@ -36,7 +37,7 @@ jobs:
       - name: Remember changes
         if: always() && steps.tests.outcome == 'success'
         run: |
-          for file in stock-*.txt price-*.csv; do
+          for file in stock-*.txt price-*.csv price-*.target monitor-health.json; do
             if test -f "$file"; then git add -- "$file"; fi
           done
           if ! git diff --cached --quiet; then

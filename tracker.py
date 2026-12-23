@@ -2,22 +2,35 @@ import argparse
 import json
 import os
 import re
+import time
+from urllib.error import HTTPError
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-ASIN = "0702332984"
-BASE = "https://www.amazon.com.tr/dp/"
-URL = BASE + ASIN
-STATE = Path("stock-" + ASIN + ".txt")
-BOOK = "The Hunger Games Deluxe HB · Amazon Türkiye"
+from watchlist import BASE, load
 
-
-STOCK = {ASIN: BOOK, "0702332992": "Catching Fire Deluxe HB",
-         "0702333018": "The Ballad of Songbirds and Snakes Deluxe HB"}
-PRICE = "070233300X"
+ITEMS = load()
 LABEL = "apex-pricetopay-accessibility-label"
+SELLER = "sellerProfileTriggerId"
+MERCHANT = "merchant-info"
+HEALTH = Path("monitor-health.json")
+
+
+def reject_challenge(html):
+    if re.search(r"validateCaptcha|opfcaptcha\.amazon|id=['\"]captchacharacters|<title>Robot Check", html, re.I):
+        raise ValueError("CAPTCHA challenge. Stock unknown.")
+
+
+def amazon_seller(seller, merchant):
+    name = " ".join(" ".join(seller).casefold().split())
+    if name:
+        return name == "amazon.com.tr"
+    text = " ".join(" ".join(merchant).casefold().split())
+    if re.search(r"^amazon\.com\.tr tarafından satılır|^ships from and sold by amazon\.com\.tr", text):
+        return True
+    raise ValueError("Cannot verify seller")
 
 
 class Product(HTMLParser):
@@ -25,6 +38,8 @@ class Product(HTMLParser):
         super().__init__()
         self.fields = {"productTitle": [], "outOfStockBuyBox_feature_div": [], "unavailableMessage_feature_div": [], "availability": [], "availabilityInsideBuyBox_feature_div": []}
         self.fields[LABEL] = []
+        self.fields["mainPrice"] = []
+        self.fields.update({SELLER: [], MERCHANT: []})
         self.stack = []
         self.buy = False
         self.asin = None
@@ -32,12 +47,18 @@ class Product(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         key = a.get("id")
+        classes = (a.get("class") or "").split()
+        if "priceToPay" in classes and "a-price" in classes:
+            key = "priceWrapper"
+        if "a-offscreen" in classes and any(k == "priceWrapper" for _, k, _ in self.stack):
+            key = "mainPrice"
         hidden = ("hidden" in a or "aok-hidden" in a.get("class", "").split()
                   or "display:none" in a.get("style", "").replace(" ", "")
                   or any(h for _, _, h in self.stack))
         if key == "ASIN":
             self.asin = a.get("value")
-        if key in ("add-to-cart-button", "buy-now-button") and not hidden and "disabled" not in a:
+        if (key in ("add-to-cart-button", "buy-now-button") and not hidden
+                and "disabled" not in a and a.get("aria-disabled") != "true"):
             self.buy = True
         if tag not in "area base br col embed hr img input link meta param source track wbr".split():
             self.stack.append((tag, key, hidden))
@@ -55,13 +76,19 @@ class Product(HTMLParser):
                     self.fields[key].append(data)
 
 
-def classify(html, asin=ASIN):
+def classify(html, asin, mode):
+    reject_challenge(html)
     p = Product()
     p.feed(html)
-    if not p.fields["productTitle"] or (p.asin and p.asin != asin) or "validateCaptcha" in html:
+    if p.asin and p.asin != asin:
+        raise ValueError("Redirected to a different product")
+    if not "".join(p.fields["productTitle"]).strip():
         raise ValueError("Missing or unexpected product page")
-    prices = " ".join(p.fields.pop(LABEL))
-    if asin == PRICE:
+    seller, merchant = p.fields.pop(SELLER), p.fields.pop(MERCHANT)
+    primary = " ".join(p.fields.pop(LABEL)).strip()
+    prices = primary or " ".join(p.fields["mainPrice"])
+    del p.fields["mainPrice"]
+    if mode == "price":
         amounts = set(re.findall(r"(?<![\d.])(\d{1,3}(?:\.\d{3})+|\d+),(\d{2})\s*(?:TL|₺)", prices))
         if len(amounts) == 1 and p.buy:
             whole, fraction = amounts.pop()
@@ -74,27 +101,55 @@ def classify(html, asin=ASIN):
     positive = re.search(r"\bstokta\b|\bin stock\b|son \d+ ürün|kargoya verilir", status)
     if negative and not p.buy:
         return "out"
-    if positive and p.buy and not negative and not re.search(r"ön sipariş|pre.order|stokta olacak", status):
+    if re.search(r"ön sipariş|pre.?order|stokta olacak|henüz satışa sunulmadı", status):
+        return "out"
+    if mode == "stock" and positive and p.buy and not negative:
+        if os.getenv("AMAZON_ONLY", "").lower() == "true" and not amazon_seller(seller, merchant):
+            return "third-party"
         return "in"
     raise ValueError("Unclear stock or purchase controls. Check the listing manually.")
 
 
 def check(asin):
-    req = Request(BASE + asin, headers={"Accept-Language": "tr-TR,tr;q=0.9"})
-    with urlopen(req, timeout=25) as response:
+    try:
+        return fetch(asin)
+    except HTTPError as exc:
+        if exc.code not in (502, 503, 504):
+            raise
+        delay = (exc.headers or {}).get("Retry-After", "12").strip()
+        if not delay.isdecimal() or int(delay) > 20:
+            raise
+        seconds = max(12, int(delay))
+        print(f"{asin}: HTTP {exc.code}. Retrying once in {seconds}s.", flush=True)
+        time.sleep(seconds)
+    return fetch(asin)
+
+
+def fetch(asin):
+    req = Request(BASE + asin, headers={"Accept-Language": "tr-TR,tr;q=0.9",
+                                       "Accept": "text/html", "User-Agent": "AmazonTRStockMonitor/2.1"})
+    try:
+        response = urlopen(req, timeout=15)
+    except HTTPError as exc:
+        with exc:
+            reject_challenge(exc.read(65536).decode("utf-8", "replace"))
+        raise
+    with response:
         dest = urlsplit(response.url)
+        reject_challenge(dest.path)
         if dest.hostname not in ("www.amazon.com.tr", "amazon.com.tr") or asin not in dest.path.split("/"):
             raise ValueError("Unexpected redirect")
-        return classify(response.read().decode("utf-8", "replace"), asin)
+        return classify(response.read().decode("utf-8", "replace"), asin, ITEMS[asin][1])
 
 
-def notify(message, asin=ASIN):
+def notify(message, asin=None):
     token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
     chat = os.environ["TELEGRAM_CHAT_ID"].strip()
     if not token or not chat:
         raise ValueError("Set both Telegram secrets")
     try:
-        data = urlencode({"chat_id": chat, "text": f"{message}\n{STOCK.get(asin, 'Mockingjay Deluxe HB')}\n{BASE}{asin}"}).encode()
+        text = message if asin is None else f"{message}\n{ITEMS[asin][0]}\n{BASE}{asin}"
+        data = urlencode({"chat_id": chat, "text": text}).encode()
         with urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=15) as r:
             if json.load(r)["ok"]:
                 return
@@ -103,7 +158,7 @@ def notify(message, asin=ASIN):
     raise RuntimeError("Telegram delivery failed. Check secrets and bot access.")
 
 
-def update(stock, path=STATE, asin=ASIN):
+def update(stock, path, asin):
     previous = path.read_text().strip() if path.exists() else None
     print(f"Previous: {previous}, current: {stock}")
     if previous != stock:
@@ -112,7 +167,18 @@ def update(stock, path=STATE, asin=ASIN):
         path.write_text(stock + "\n")
 
 
-def record_price(amount, path=Path("price-070233300X.csv")):
+def record_price(amount, path, asin, target):
+    marker = path.with_suffix(".target")
+    if target is not None:
+        state = f"{target}:{'met' if amount is not None and amount <= target else 'waiting'}"
+        if not marker.exists() or marker.read_text() != state:
+            if state.endswith(":met"):
+                notify(f"Target reached: {amount / 100:.2f} TL (target {target / 100:.2f} TL)", asin)
+            marker.write_text(state)
+    elif marker.exists() and marker.read_text() != "all":
+        marker.write_text("all")
+    if amount is None:
+        return
     from datetime import datetime, timezone
     previous = None
     if path.exists():
@@ -122,27 +188,46 @@ def record_price(amount, path=Path("price-070233300X.csv")):
     def fmt(n):
         return f"{n // 100},{n % 100:02d} TL"
     message = "Initial price: " if previous is None else f"Price change: {fmt(previous)} → "
-    notify(message + fmt(amount), PRICE)
+    if target is None:
+        notify(message + fmt(amount), asin)
     with path.open("a", encoding="ascii") as f:
         if previous is None:
             f.write("utc,kurus\n")
         f.write(f"{datetime.now(timezone.utc).isoformat()},{amount}\n")
 
 
+def track_failures(errors):
+    previous = json.loads(HEALTH.read_text()) if HEALTH.exists() else {}
+    now = int(time.time())
+    current = {key: previous.get(key, {"since": now}).copy() for key in errors}
+    due = [key for key, info in current.items()
+           if not info.get("sent") and now - info["since"] >= 1800]
+    if due:
+        lines = [f"{ITEMS[key][0]} ({key}): {errors[key]}" for key in due]
+        notify("Amazon TR monitoring failed for at least 30 minutes:\n" + "\n".join(lines), None)
+        for key in due:
+            current[key]["sent"] = True
+    if current != previous:
+        HEALTH.write_text(json.dumps(current, indent=2) + "\n")
+
+
 def monitor(dry):
-    errors = []
-    for asin in [*STOCK, PRICE]:
+    errors = {}
+    for asin, (name, mode, target) in ITEMS.items():
         try:
             result = check(asin)
-            print(asin, result, "kurus" if isinstance(result, int) else "")
+            print(asin, name, result, "kurus" if isinstance(result, int) else "")
             if not dry:
-                if asin != PRICE:
+                if mode == "stock":
                     update(result, Path(f"stock-{asin}.txt"), asin)
-                elif isinstance(result, int):
-                    record_price(result)
+                else:
+                    amount = result if isinstance(result, int) else None
+                    record_price(amount, Path(f"price-{asin}.csv"), asin, target)
         except Exception as exc:
             print(asin, str(exc))
-            errors.append(asin)
+            errors[asin] = str(exc) if isinstance(exc, (ValueError, HTTPError, RuntimeError)) else type(exc).__name__
+    if not dry:
+        track_failures(errors)
     if errors:
         raise SystemExit("Failed checks: " + ", ".join(errors))
 
