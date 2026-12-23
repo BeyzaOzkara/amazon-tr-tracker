@@ -1,47 +1,47 @@
 {
   "0702332984": {
-    "total_checks": 6,
-    "successful_checks": 1,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-23T18:01:21Z",
-    "warned": true,
-    "last_success": "2026-12-23T14:16:27Z"
+    "total_checks": 7,
+    "successful_checks": 2,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-23T18:15:00Z",
+    "warned": false,
+    "last_success": "2026-12-23T18:01:34Z"
   },
   "0702332992": {
-    "total_checks": 8,
-    "successful_checks": 3,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-23T18:01:24Z",
-    "last_success": "2026-12-23T14:16:32Z",
-    "warned": true
+    "total_checks": 9,
+    "successful_checks": 4,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-23T18:15:00Z",
+    "last_success": "2026-12-23T18:01:39Z",
+    "warned": false
   },
   "0702333018": {
-    "total_checks": 8,
-    "successful_checks": 3,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-23T18:01:28Z",
-    "last_success": "2026-12-23T14:16:37Z",
-    "warned": true
+    "total_checks": 9,
+    "successful_checks": 4,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-23T18:15:00Z",
+    "last_success": "2026-12-23T18:01:44Z",
+    "warned": false
   },
   "070233300X": {
-    "total_checks": 8,
-    "successful_checks": 3,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-23T18:01:31Z",
-    "last_success": "2026-12-23T14:16:42Z",
-    "warned": true
+    "total_checks": 9,
+    "successful_checks": 4,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-23T18:15:00Z",
+    "last_success": "2026-12-23T18:01:49Z",
+    "warned": false
   },
   "0702342386": {
-    "total_checks": 8,
-    "successful_checks": 3,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-23T18:01:34Z",
-    "last_success": "2026-12-23T14:16:48Z",
-    "warned": true
+    "total_checks": 9,
+    "successful_checks": 4,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-23T18:15:00Z",
+    "last_success": "2026-12-23T18:01:55Z",
+    "warned": false
   }
 }
