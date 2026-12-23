@@ -1,0 +1,24 @@
+name: Chromium listing test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['browser_check.py', '.github/workflows/browser-check.yml']
+permissions:
+  contents: read
+jobs:
+  listings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          .venv/bin/python -m playwright install chromium --only-shell
+      - run: .venv/bin/python browser_check.py
+        env:
+          AMAZON_ONLY: ${{ vars.AMAZON_ONLY }}
