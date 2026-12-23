@@ -31,7 +31,9 @@ class Tests(unittest.TestCase):
             self.assertEqual(old.read_text(), "in")
             self.assertTrue(Path(f"price-{P}.csv").exists())
             self.assertEqual(send.call_count, 2)
-            self.assertEqual(list(t.json.loads(t.HEALTH.read_text())), [A])
+            history = t.json.loads(t.HEALTH.read_text())
+            self.assertEqual(history[A]["consecutive_failures"], 1)
+            self.assertEqual(history[P]["successful_checks"], 1)
 
     @patch("tracker.notify")
     def test_browser_read_only(self, send):
@@ -101,12 +103,11 @@ class Tests(unittest.TestCase):
             self.assertEqual(send.call_count, 3)
             self.assertEqual(len(path.read_text().splitlines()), 4)
 
-    @patch('tracker.track_failures', return_value=None)
     @patch('tracker.record_price')
     @patch('tracker.update')
     @patch('tracker.check', side_effect=[ValueError('blocked'), 'out', 'in', 100])
-    def test_partial_failure(self, check, update, price, health):
-        with self.assertRaises(SystemExit):
+    def test_partial_failure(self, check, update, price):
+        with tempfile.TemporaryDirectory() as folder, patch.object(t, 'HEALTH', Path(folder)/'health'), self.assertRaises(SystemExit):
             t.monitor(False)
         self.assertEqual(update.call_count, 2)
         price.assert_called_once_with(100, Path(f"price-{P}.csv"), P, None)
@@ -125,14 +126,6 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Redirected"):
             stock(TITLE + '<input id="ASIN" value="OTHER">')
         self.assertEqual(stock(TITLE + BUY + '<div id="availability">Ön sipariş</div>'), "out")
-
-    @patch('tracker.notify')
-    def test_failure_warning(self, send):
-        with tempfile.TemporaryDirectory() as folder, patch.object(t, 'HEALTH', Path(folder)/'health'):
-            for second in (0, 1799, 1800, 2400, 2500, 2700, 4500):
-                with patch('tracker.time.time', return_value=second):
-                    t.track_failures({} if second == 2500 else {A: "503"})
-                self.assertEqual(send.call_count, int(second >= 1800) + int(second >= 4500))
 
     def test_watchlist(self):
         html = TITLE + BUY + '<span class="a-price priceToPay"><span class="a-offscreen">99,50 TL</span></span>'

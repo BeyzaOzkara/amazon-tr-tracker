@@ -1,5 +1,6 @@
 """Playwright monitor. Read-only unless --monitor is supplied."""
 import argparse
+from monitoring import ListingError
 import os
 from urllib.parse import urlsplit
 
@@ -14,8 +15,12 @@ def read_page(page, asin, mode):
     if dest.hostname not in ("amazon.com.tr", "www.amazon.com.tr") or asin not in dest.path.split("/"):
         raise ValueError("Unexpected redirect")
     if not response or not response.ok:
-        reject_challenge(page.content())
-        raise ValueError(f"HTTP {response.status}" if response else "No response")
+        delay = response.headers.get("retry-after") if response else None
+        try:
+            reject_challenge(page.content())
+        except ValueError as exc:
+            raise ListingError(str(exc), delay) from exc
+        raise ListingError(f"HTTP {response.status}" if response else "No response", delay)
     reject_challenge(page.content())
     try:
         page.locator("#add-to-cart-button, #buy-now-button, #outOfStock, "
@@ -41,7 +46,7 @@ def main():
                 page.close()
 
         try:
-            monitor(dry=not args.monitor, reader=read)
+            monitor(dry=not args.monitor, reader=read, spacing=3)
         finally:
             browser.close()
 

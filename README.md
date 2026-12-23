@@ -20,17 +20,19 @@ A target alerts on the first available offer at or below the ceiling, then waits
 
 1. In Telegram open https://t.me/BotFather and use /newbot. Save the token privately. Open your new bot, press Start and send /stockid.
 2. In a terminal in this extracted folder run `python chat_id.py`. Paste the token at the hidden prompt. Verify the first name and copy your numeric chat ID. Use a dedicated bot.
-3. Choose a dedicated GitHub repository. The default five-minute schedule is free on standard public runners but exposes the watchlist, logs and history. For GitHub Free private repos change cron BEFORE upload to '17,47 * * * *' for 30-minute checks (1,488 one-minute runs in 31 days, subject to other usage and job duration). Under Settings → Secrets and variables → Actions → New repository secret, add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID separately. Never put the token in files or chat.
+3. Choose a dedicated GitHub repository. Public repositories expose the watchlist, run summaries and history. Under Settings → Secrets and variables → Actions → New repository secret, add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID separately. Never put the token in files or chat.
 4. Upload the extracted contents to the default branch, including .github/workflows/stock.yml at the repository root. Use a dedicated repository allowing Actions to push state changes. Check your Actions minute allowance before enabling scheduled runs.
-5. Open Actions → Amazon TR stock → Run workflow on the default branch. Run telegram-test and confirm receipt. Run check-only and inspect the log for in or out. Run monitor to start with a real check. Scheduled checks run automatically every five minutes starting at minute 02 even without manual runs.
+5. Open Actions → Amazon TR stock → Run workflow on the default branch. Run telegram-test and confirm receipt. Run check-only and inspect the log for in or out. Run monitor to start with a real check. This workflow uses external dispatch. Keep the existing 15-minute cron-job.org job set to monitor. There is no second GitHub schedule.
 
 ## Seller filter and failed checks
 
 To restrict stock alerts to Amazon, set the Actions repository variable AMAZON_ONLY to true under Settings → Secrets and variables → Actions → Variables. Leave it unset for any seller. Only the featured offer is checked. An unverified seller fails the check when filtering is enabled. Mockingjay price monitoring remains independent.
 
-Monitor mode records the first failed check per product in monitor-health.json. A further failure after 30 minutes triggers one Telegram warning per affected book, grouped when possible. A successful check resets that book. Delivery requires working Telegram secrets, scheduled runs and permission to push state. Check-only leaves all files unchanged.
+Monitor mode persists UTC timestamps and per-product read counts in monitor-health.json. A successful read resets the failure streak and becomes eligible at the next UTC quarter-hour. Consecutive failures wait 30 minutes, 1 hour, 2 hours, 4 hours, then 6 hours. Longer Retry-After values take precedence. Checks occur on the first dispatch after eligibility. A brief restock during a pause can be missed.
 
-The scheduled monitor and check-only use one browser navigation per product. Failed listings wait until the next run. CAPTCHA, unexpected redirects and unknown pages preserve the last known stock and price. Preorders are excluded from stock alerts.
+The second consecutive failure sends a grouped Telegram warning. A successful read after a warning sends a recovery notice. Skipped products do not count as attempts. Telegram delivery errors are separate from read failures. The Actions summary shows each result, historical success rate and next eligibility. Statistics start with the first monitored run after migration. Check-only explicitly checks all products without updating history or notifying.
+
+The scheduled monitor and check-only use one browser navigation per product. Browser checks are sequential and wait three seconds between products. CAPTCHA, unexpected redirects and unknown pages preserve the last known stock and price. Preorders are excluded from stock alerts.
 
 ## Behavior and limits
 
@@ -38,6 +40,6 @@ The first confirmed available result alerts immediately. Further alerts require 
 
 Successful items are saved even if another fails. A partial browser result produces warnings. A green run may have skipped products. All checks failing or a notification or state update error fails the job. Enable GitHub Actions failure notifications and check the run history. If Amazon consistently rejects GitHub runners, disable the workflow and try python tracker.py --check-only locally. Check Amazon's current terms before running automated checks. No block bypass is included.
 
-Only the main public offer is checked, with no price or seller filter by default. Delivery location, other offers and signed-in availability may differ. Brief restocks can be missed. GitHub may delay or skip scheduled runs. Change cron to '17 * * * *' for hourly checks.
+Only the main public offer is checked, with no price or seller filter by default. Delivery location, other offers and signed-in availability may differ. Brief restocks can be missed. GitHub may delay or skip scheduled runs. Adjust the external scheduler for longer intervals.
 
 Run python -m unittest for offline tests. Local monitoring uses the same two environment variables as GitHub and python tracker.py. Keep a single active monitor to avoid duplicate alerts.

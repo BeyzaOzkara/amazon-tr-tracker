@@ -23,6 +23,8 @@ jobs:
           python-version: '3.11'
       - run: python -m unittest -b
         id: tests
+        env:
+          GITHUB_STEP_SUMMARY: ''
       - if: inputs.mode != 'telegram-test'
         run: python -m pip install playwright==1.56.0
       - name: Check product or test Telegram
@@ -39,7 +41,7 @@ jobs:
             *) python browser_check.py --monitor ;;
           esac
       - name: Remember changes
-        if: always() && steps.tests.outcome == 'success'
+        if: always() && steps.tests.outcome == 'success' && inputs.mode == 'monitor'
         run: |
           for file in stock-*.txt price-*.csv price-*.target monitor-health.json; do
             if test -f "$file"; then git add -- "$file"; fi

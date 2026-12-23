@@ -1,4 +1,5 @@
 import argparse
+import monitoring as health
 import json
 import os
 import re
@@ -196,47 +197,50 @@ def record_price(amount, path, asin, target):
         f.write(f"{datetime.now(timezone.utc).isoformat()},{amount}\n")
 
 
-def track_failures(errors):
-    previous = json.loads(HEALTH.read_text()) if HEALTH.exists() else {}
-    now = int(time.time())
-    current = {key: previous.get(key, {"since": now}).copy() for key in errors}
-    due = [key for key, info in current.items()
-           if not info.get("sent") and now - info["since"] >= 1800]
-    if due:
-        lines = [f"{ITEMS[key][0]} ({key}): {errors[key]}" for key in due]
-        notify("Amazon TR monitoring failed for at least 30 minutes:\n" + "\n".join(lines), None)
-        for key in due:
-            current[key]["sent"] = True
-    if current != previous:
-        HEALTH.write_text(json.dumps(current, indent=2) + "\n")
-
-
-def monitor(dry, reader=None):
-    errors = {}
-    failed_update = False
-    for asin, (name, mode, target) in ITEMS.items():
-        updating = False
+def monitor(dry, reader=None, spacing=0):
+    history = health.load_history(HEALTH, ITEMS)
+    labels = {}
+    failures = []
+    delivery_errors = []
+    for asin, (_, mode, target) in ITEMS.items():
+        row = history[asin]
+        if not dry and health.epoch(row.get("next_check")) > time.time():
+            print(f"{asin} skipped until {row['next_check']}")
+            continue
+        if labels and spacing:
+            time.sleep(spacing)
         try:
             result = (reader or check)(asin)
-            label = f"{result / 100:.2f} TL" if isinstance(result, int) else result
-            print(f"::notice::{asin} {label}", flush=True)
-            if not dry:
-                updating = True
-                if mode == "stock":
-                    update(result, Path(f"stock-{asin}.txt"), asin)
-                else:
-                    amount = result if isinstance(result, int) else None
-                    record_price(amount, Path(f"price-{asin}.csv"), asin, target)
         except Exception as exc:
-            failed_update |= updating
-            errors[asin] = str(exc) if isinstance(exc, (ValueError, HTTPError, RuntimeError)) else type(exc).__name__
-            level = "error" if updating else "warning"
-            print(f"::{level}::{asin} {errors[asin]}", flush=True)
-    print(f"{len(ITEMS) - len(errors)}/{len(ITEMS)} products checked successfully")
+            failures.append(asin)
+            info = {} if dry else row
+            health.record(info, int(time.time()), exc)
+            labels[asin] = info["last_error"]
+            print(f"::warning::{asin} {labels[asin]}", flush=True)
+            continue
+        labels[asin] = f"{result / 100:.2f} TL" if isinstance(result, int) else result
+        print(f"::notice::{asin} {labels[asin]}", flush=True)
+        if dry:
+            continue
+        health.record(row, int(time.time()))
+        try:
+            if mode == "stock":
+                update(result, Path(f"stock-{asin}.txt"), asin)
+            else:
+                amount = result if isinstance(result, int) else None
+                record_price(amount, Path(f"price-{asin}.csv"), asin, target)
+        except Exception as exc:
+            delivery_errors.append(asin)
+            labels[asin] += " (alert or state update failed)"
+            print(f"::error::{asin} update failed: {type(exc).__name__}")
+    print(f"{len(labels) - len(failures)}/{len(labels)} successful reads, {len(ITEMS)-len(labels)} skipped")
+    health.summary(ITEMS, history, labels, dry)
     if not dry:
-        track_failures(errors)
-    if errors and (failed_update or len(errors) == len(ITEMS) or reader is None):
-        raise SystemExit("Failed checks: " + ", ".join(errors))
+        health.save_history(HEALTH, history)
+        health.send_changes(history, ITEMS, labels, notify)
+        health.save_history(HEALTH, history)
+    if delivery_errors or (failures and (len(failures) == len(labels) or reader is None)):
+        raise SystemExit("Failed checks or updates: " + ", ".join(failures + delivery_errors))
 
 
 if __name__ == "__main__":
