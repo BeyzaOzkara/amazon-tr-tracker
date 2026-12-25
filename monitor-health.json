@@ -1,47 +1,47 @@
 {
   "0702332984": {
-    "total_checks": 43,
-    "successful_checks": 27,
-    "consecutive_failures": 1,
-    "last_error": "HTTP 503",
-    "next_check": "2026-12-25T02:01:15Z",
+    "total_checks": 44,
+    "successful_checks": 28,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-25T02:30:00Z",
     "warned": false,
-    "last_success": "2026-12-25T01:15:52Z"
+    "last_success": "2026-12-25T02:16:09Z"
   },
   "0702332992": {
-    "total_checks": 48,
-    "successful_checks": 32,
-    "consecutive_failures": 1,
-    "last_error": "HTTP 503",
-    "next_check": "2026-12-25T02:01:18Z",
-    "last_success": "2026-12-25T01:15:56Z",
+    "total_checks": 49,
+    "successful_checks": 33,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-25T02:30:00Z",
+    "last_success": "2026-12-25T02:16:14Z",
     "warned": false
   },
   "0702333018": {
-    "total_checks": 48,
-    "successful_checks": 32,
-    "consecutive_failures": 1,
-    "last_error": "HTTP 503",
-    "next_check": "2026-12-25T02:01:21Z",
-    "last_success": "2026-12-25T01:16:02Z",
+    "total_checks": 49,
+    "successful_checks": 33,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-25T02:30:00Z",
+    "last_success": "2026-12-25T02:16:19Z",
     "warned": false
   },
   "070233300X": {
-    "total_checks": 48,
-    "successful_checks": 32,
-    "consecutive_failures": 1,
-    "last_error": "HTTP 503",
-    "next_check": "2026-12-25T02:01:24Z",
-    "last_success": "2026-12-25T01:16:07Z",
+    "total_checks": 49,
+    "successful_checks": 33,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-25T02:30:00Z",
+    "last_success": "2026-12-25T02:16:24Z",
     "warned": false
   },
   "0702342386": {
-    "total_checks": 48,
+    "total_checks": 49,
     "successful_checks": 32,
-    "consecutive_failures": 1,
-    "last_error": "HTTP 503",
-    "next_check": "2026-12-25T02:01:27Z",
+    "consecutive_failures": 2,
+    "last_error": "Unclear stock or purchase controls. Check the listing manually.",
+    "next_check": "2026-12-25T03:16:34Z",
     "last_success": "2026-12-25T01:16:12Z",
-    "warned": false
+    "warned": true
   }
 }
