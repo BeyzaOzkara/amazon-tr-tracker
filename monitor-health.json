@@ -1,46 +1,46 @@
 {
   "0702332984": {
-    "total_checks": 56,
-    "successful_checks": 39,
+    "total_checks": 57,
+    "successful_checks": 40,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-25T05:45:00Z",
+    "next_check": "2026-12-25T06:00:00Z",
     "warned": false,
-    "last_success": "2026-12-25T05:31:23Z"
+    "last_success": "2026-12-25T05:45:46Z"
   },
   "0702332992": {
-    "total_checks": 61,
-    "successful_checks": 44,
+    "total_checks": 62,
+    "successful_checks": 45,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-25T05:45:00Z",
-    "last_success": "2026-12-25T05:31:28Z",
+    "next_check": "2026-12-25T06:00:00Z",
+    "last_success": "2026-12-25T05:45:51Z",
     "warned": false
   },
   "0702333018": {
-    "total_checks": 61,
-    "successful_checks": 44,
+    "total_checks": 62,
+    "successful_checks": 45,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-25T05:45:00Z",
-    "last_success": "2026-12-25T05:31:33Z",
+    "next_check": "2026-12-25T06:00:00Z",
+    "last_success": "2026-12-25T05:45:57Z",
     "warned": false
   },
   "070233300X": {
-    "total_checks": 61,
-    "successful_checks": 44,
+    "total_checks": 62,
+    "successful_checks": 45,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-25T05:45:00Z",
-    "last_success": "2026-12-25T05:31:38Z",
+    "next_check": "2026-12-25T06:00:00Z",
+    "last_success": "2026-12-25T05:46:02Z",
     "warned": false
   },
   "0702342386": {
-    "total_checks": 50,
+    "total_checks": 51,
     "successful_checks": 32,
-    "consecutive_failures": 3,
+    "consecutive_failures": 4,
     "last_error": "Unclear stock or purchase controls. Check the listing manually.",
-    "next_check": "2026-12-25T05:31:52Z",
+    "next_check": "2026-12-25T09:46:12Z",
     "last_success": "2026-12-25T01:16:12Z",
     "warned": true
   }
