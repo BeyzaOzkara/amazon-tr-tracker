@@ -1,38 +1,38 @@
 {
   "0702332984": {
-    "total_checks": 58,
-    "successful_checks": 41,
+    "total_checks": 59,
+    "successful_checks": 42,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-25T06:15:00Z",
+    "next_check": "2026-12-25T06:30:00Z",
     "warned": false,
-    "last_success": "2026-12-25T06:01:04Z"
+    "last_success": "2026-12-25T06:15:52Z"
   },
   "0702332992": {
-    "total_checks": 63,
-    "successful_checks": 46,
+    "total_checks": 64,
+    "successful_checks": 47,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-25T06:15:00Z",
-    "last_success": "2026-12-25T06:01:09Z",
+    "next_check": "2026-12-25T06:30:00Z",
+    "last_success": "2026-12-25T06:15:57Z",
     "warned": false
   },
   "0702333018": {
-    "total_checks": 63,
-    "successful_checks": 46,
+    "total_checks": 64,
+    "successful_checks": 47,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-25T06:15:00Z",
-    "last_success": "2026-12-25T06:01:14Z",
+    "next_check": "2026-12-25T06:30:00Z",
+    "last_success": "2026-12-25T06:16:02Z",
     "warned": false
   },
   "070233300X": {
-    "total_checks": 63,
-    "successful_checks": 46,
+    "total_checks": 64,
+    "successful_checks": 47,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-25T06:15:00Z",
-    "last_success": "2026-12-25T06:01:19Z",
+    "next_check": "2026-12-25T06:30:00Z",
+    "last_success": "2026-12-25T06:16:08Z",
     "warned": false
   },
   "0702342386": {
