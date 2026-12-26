@@ -9,30 +9,30 @@
     "last_success": "2026-12-25T16:31:07Z"
   },
   "0702332992": {
-    "total_checks": 105,
-    "successful_checks": 77,
+    "total_checks": 106,
+    "successful_checks": 78,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-26T03:45:00Z",
-    "last_success": "2026-12-26T03:31:10Z",
+    "next_check": "2026-12-26T04:00:00Z",
+    "last_success": "2026-12-26T03:45:55Z",
     "warned": false
   },
   "0702333018": {
-    "total_checks": 109,
-    "successful_checks": 82,
+    "total_checks": 110,
+    "successful_checks": 83,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-26T03:45:00Z",
-    "last_success": "2026-12-26T03:31:15Z",
+    "next_check": "2026-12-26T04:00:00Z",
+    "last_success": "2026-12-26T03:46:00Z",
     "warned": false
   },
   "070233300X": {
-    "total_checks": 107,
-    "successful_checks": 79,
-    "consecutive_failures": 1,
-    "last_error": "HTTP 503",
-    "next_check": "2026-12-26T03:31:16Z",
-    "last_success": "2026-12-26T02:46:22Z",
+    "total_checks": 108,
+    "successful_checks": 80,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-26T04:00:00Z",
+    "last_success": "2026-12-26T03:46:05Z",
     "warned": false
   },
   "0702342386": {
