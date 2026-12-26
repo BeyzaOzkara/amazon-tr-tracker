@@ -1,12 +1,12 @@
 {
   "0702332984": {
-    "total_checks": 105,
-    "successful_checks": 80,
+    "total_checks": 106,
+    "successful_checks": 81,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-26T10:00:00Z",
+    "next_check": "2026-12-26T10:15:00Z",
     "warned": false,
-    "last_success": "2026-12-26T09:45:43Z"
+    "last_success": "2026-12-26T10:01:04Z"
   },
   "0702332992": {
     "total_checks": 126,
