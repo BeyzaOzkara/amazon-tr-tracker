@@ -1,28 +1,28 @@
 {
   "0702332984": {
-    "total_checks": 111,
+    "total_checks": 112,
     "successful_checks": 86,
-    "consecutive_failures": 0,
-    "last_error": null,
-    "next_check": "2026-12-26T11:30:00Z",
+    "consecutive_failures": 1,
+    "last_error": "CAPTCHA challenge. Stock unknown.",
+    "next_check": "2026-12-26T12:01:02Z",
     "warned": false,
     "last_success": "2026-12-26T11:15:52Z"
   },
   "0702332992": {
-    "total_checks": 131,
+    "total_checks": 132,
     "successful_checks": 101,
-    "consecutive_failures": 0,
-    "last_error": null,
-    "next_check": "2026-12-26T11:30:00Z",
+    "consecutive_failures": 1,
+    "last_error": "CAPTCHA challenge. Stock unknown.",
+    "next_check": "2026-12-26T12:01:05Z",
     "last_success": "2026-12-26T11:15:57Z",
     "warned": false
   },
   "0702333018": {
-    "total_checks": 135,
+    "total_checks": 136,
     "successful_checks": 106,
-    "consecutive_failures": 0,
-    "last_error": null,
-    "next_check": "2026-12-26T11:30:00Z",
+    "consecutive_failures": 1,
+    "last_error": "CAPTCHA challenge. Stock unknown.",
+    "next_check": "2026-12-26T12:01:09Z",
     "last_success": "2026-12-26T11:16:02Z",
     "warned": false
   },
