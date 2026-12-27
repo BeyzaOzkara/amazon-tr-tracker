@@ -18,13 +18,13 @@
     "warned": true
   },
   "0702333018": {
-    "total_checks": 157,
-    "successful_checks": 113,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-27T05:01:23Z",
-    "last_success": "2026-12-27T00:46:17Z",
-    "warned": true
+    "total_checks": 158,
+    "successful_checks": 114,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-27T05:15:00Z",
+    "last_success": "2026-12-27T05:01:26Z",
+    "warned": false
   },
   "070233300X": {
     "total_checks": 142,
