@@ -1,37 +1,37 @@
 {
   "0702332984": {
-    "total_checks": 124,
+    "total_checks": 125,
     "successful_checks": 90,
-    "consecutive_failures": 0,
-    "last_error": null,
-    "next_check": "2026-12-27T01:00:00Z",
+    "consecutive_failures": 1,
+    "last_error": "HTTP 503",
+    "next_check": "2026-12-27T01:31:15Z",
     "warned": false,
     "last_success": "2026-12-27T00:46:07Z"
   },
   "0702332992": {
-    "total_checks": 144,
+    "total_checks": 145,
     "successful_checks": 105,
-    "consecutive_failures": 0,
-    "last_error": null,
-    "next_check": "2026-12-27T01:00:00Z",
+    "consecutive_failures": 1,
+    "last_error": "HTTP 503",
+    "next_check": "2026-12-27T01:31:18Z",
     "last_success": "2026-12-27T00:46:12Z",
     "warned": false
   },
   "0702333018": {
-    "total_checks": 154,
+    "total_checks": 155,
     "successful_checks": 113,
-    "consecutive_failures": 0,
-    "last_error": null,
-    "next_check": "2026-12-27T01:00:00Z",
+    "consecutive_failures": 1,
+    "last_error": "HTTP 503",
+    "next_check": "2026-12-27T01:31:21Z",
     "last_success": "2026-12-27T00:46:17Z",
     "warned": false
   },
   "070233300X": {
-    "total_checks": 137,
+    "total_checks": 138,
     "successful_checks": 102,
-    "consecutive_failures": 0,
-    "last_error": null,
-    "next_check": "2026-12-27T01:00:00Z",
+    "consecutive_failures": 1,
+    "last_error": "HTTP 503",
+    "next_check": "2026-12-27T01:31:24Z",
     "last_success": "2026-12-27T00:46:22Z",
     "warned": false
   },
