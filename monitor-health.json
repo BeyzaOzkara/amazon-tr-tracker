@@ -18,21 +18,21 @@
     "warned": true
   },
   "0702333018": {
-    "total_checks": 178,
-    "successful_checks": 125,
+    "total_checks": 179,
+    "successful_checks": 126,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-28T17:30:00Z",
-    "last_success": "2026-12-28T17:16:07Z",
+    "next_check": "2026-12-28T17:45:00Z",
+    "last_success": "2026-12-28T17:31:01Z",
     "warned": false
   },
   "070233300X": {
-    "total_checks": 165,
-    "successful_checks": 112,
+    "total_checks": 166,
+    "successful_checks": 113,
     "consecutive_failures": 0,
     "last_error": null,
-    "next_check": "2026-12-28T17:30:00Z",
-    "last_success": "2026-12-28T17:16:12Z",
+    "next_check": "2026-12-28T17:45:00Z",
+    "last_success": "2026-12-28T17:31:07Z",
     "warned": false
   },
   "0702342386": {
