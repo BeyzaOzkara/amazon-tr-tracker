@@ -9,11 +9,11 @@
     "last_success": "2026-12-27T21:16:04Z"
   },
   "0702332992": {
-    "total_checks": 152,
+    "total_checks": 153,
     "successful_checks": 105,
-    "consecutive_failures": 8,
-    "last_error": "Unclear stock or purchase controls. Check the listing manually.",
-    "next_check": "2026-12-28T09:31:07Z",
+    "consecutive_failures": 9,
+    "last_error": "CAPTCHA challenge. Stock unknown.",
+    "next_check": "2026-12-28T15:45:55Z",
     "last_success": "2026-12-27T00:46:12Z",
     "warned": true
   },
