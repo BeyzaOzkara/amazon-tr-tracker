@@ -27,11 +27,11 @@
     "warned": true
   },
   "070233300X": {
-    "total_checks": 152,
+    "total_checks": 153,
     "successful_checks": 106,
-    "consecutive_failures": 0,
-    "last_error": null,
-    "next_check": "2026-12-28T04:15:00Z",
+    "consecutive_failures": 1,
+    "last_error": "CAPTCHA challenge. Stock unknown.",
+    "next_check": "2026-12-28T04:45:44Z",
     "last_success": "2026-12-28T04:01:43Z",
     "warned": false
   },
