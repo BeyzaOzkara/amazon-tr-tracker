@@ -1,12 +1,12 @@
 {
   "0702332984": {
-    "total_checks": 153,
-    "successful_checks": 96,
-    "consecutive_failures": 6,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-29T20:31:14Z",
-    "warned": true,
-    "last_success": "2026-12-29T00:16:29Z"
+    "total_checks": 154,
+    "successful_checks": 97,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-29T20:45:00Z",
+    "warned": false,
+    "last_success": "2026-12-29T20:31:33Z"
   },
   "0702332992": {
     "total_checks": 158,
@@ -18,22 +18,22 @@
     "warned": true
   },
   "0702333018": {
-    "total_checks": 196,
-    "successful_checks": 132,
-    "consecutive_failures": 6,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-29T20:31:18Z",
-    "last_success": "2026-12-29T00:16:34Z",
-    "warned": true
+    "total_checks": 197,
+    "successful_checks": 133,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-29T20:45:00Z",
+    "last_success": "2026-12-29T20:31:38Z",
+    "warned": false
   },
   "070233300X": {
-    "total_checks": 183,
-    "successful_checks": 119,
-    "consecutive_failures": 6,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-29T20:31:21Z",
-    "last_success": "2026-12-29T00:16:39Z",
-    "warned": true
+    "total_checks": 184,
+    "successful_checks": 120,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2026-12-29T20:45:00Z",
+    "last_success": "2026-12-29T20:31:43Z",
+    "warned": false
   },
   "0702342386": {
     "total_checks": 69,
