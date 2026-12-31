@@ -1,19 +1,19 @@
 {
   "0702332984": {
-    "total_checks": 177,
+    "total_checks": 178,
     "successful_checks": 105,
-    "consecutive_failures": 2,
+    "consecutive_failures": 3,
     "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-31T23:45:41Z",
+    "next_check": "2027-01-01T01:45:58Z",
     "warned": true,
     "last_success": "2026-12-31T21:45:43Z"
   },
   "0702332992": {
-    "total_checks": 166,
+    "total_checks": 167,
     "successful_checks": 105,
-    "consecutive_failures": 22,
+    "consecutive_failures": 23,
     "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2026-12-31T23:45:52Z",
+    "next_check": "2027-01-01T05:46:02Z",
     "last_success": "2026-12-27T00:46:12Z",
     "warned": true
   },
