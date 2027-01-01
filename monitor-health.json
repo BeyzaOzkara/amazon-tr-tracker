@@ -1,12 +1,12 @@
 {
   "0702332984": {
-    "total_checks": 185,
-    "successful_checks": 108,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-01T07:01:14Z",
-    "warned": true,
-    "last_success": "2027-01-01T03:01:22Z"
+    "total_checks": 186,
+    "successful_checks": 109,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2027-01-01T07:30:00Z",
+    "warned": false,
+    "last_success": "2027-01-01T07:15:58Z"
   },
   "0702332992": {
     "total_checks": 168,
@@ -18,30 +18,30 @@
     "warned": true
   },
   "0702333018": {
-    "total_checks": 238,
-    "successful_checks": 148,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-01T07:01:17Z",
-    "last_success": "2027-01-01T03:01:28Z",
-    "warned": true
+    "total_checks": 239,
+    "successful_checks": 149,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2027-01-01T07:30:00Z",
+    "last_success": "2027-01-01T07:16:03Z",
+    "warned": false
   },
   "070233300X": {
-    "total_checks": 227,
-    "successful_checks": 137,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-01T07:01:21Z",
-    "last_success": "2027-01-01T03:01:33Z",
-    "warned": true
+    "total_checks": 228,
+    "successful_checks": 138,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2027-01-01T07:30:00Z",
+    "last_success": "2027-01-01T07:16:09Z",
+    "warned": false
   },
   "0702342386": {
-    "total_checks": 97,
-    "successful_checks": 44,
-    "consecutive_failures": 3,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-01T07:01:24Z",
-    "last_success": "2027-01-01T03:01:38Z",
-    "warned": true
+    "total_checks": 98,
+    "successful_checks": 45,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2027-01-01T07:30:00Z",
+    "last_success": "2027-01-01T07:16:14Z",
+    "warned": false
   }
 }
