@@ -1,12 +1,12 @@
 {
   "0702332984": {
-    "total_checks": 181,
-    "successful_checks": 107,
-    "consecutive_failures": 1,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-01T03:00:52Z",
+    "total_checks": 182,
+    "successful_checks": 108,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2027-01-01T03:15:00Z",
     "warned": false,
-    "last_success": "2027-01-01T02:16:12Z"
+    "last_success": "2027-01-01T03:01:22Z"
   },
   "0702332992": {
     "total_checks": 167,
@@ -18,30 +18,30 @@
     "warned": true
   },
   "0702333018": {
-    "total_checks": 234,
-    "successful_checks": 147,
-    "consecutive_failures": 2,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-01T02:45:45Z",
-    "last_success": "2027-01-01T01:01:32Z",
-    "warned": true
+    "total_checks": 235,
+    "successful_checks": 148,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2027-01-01T03:15:00Z",
+    "last_success": "2027-01-01T03:01:28Z",
+    "warned": false
   },
   "070233300X": {
-    "total_checks": 223,
-    "successful_checks": 136,
-    "consecutive_failures": 2,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-01T02:45:48Z",
-    "last_success": "2027-01-01T01:01:37Z",
-    "warned": true
+    "total_checks": 224,
+    "successful_checks": 137,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2027-01-01T03:15:00Z",
+    "last_success": "2027-01-01T03:01:33Z",
+    "warned": false
   },
   "0702342386": {
-    "total_checks": 93,
-    "successful_checks": 43,
-    "consecutive_failures": 2,
-    "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-01T02:45:52Z",
-    "last_success": "2027-01-01T01:01:42Z",
-    "warned": true
+    "total_checks": 94,
+    "successful_checks": 44,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "next_check": "2027-01-01T03:15:00Z",
+    "last_success": "2027-01-01T03:01:38Z",
+    "warned": false
   }
 }
