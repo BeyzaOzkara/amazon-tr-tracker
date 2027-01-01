@@ -1,10 +1,10 @@
 {
   "0702332984": {
-    "total_checks": 205,
+    "total_checks": 206,
     "successful_checks": 119,
-    "consecutive_failures": 2,
-    "last_error": "HTTP 503",
-    "next_check": "2027-01-01T22:16:00Z",
+    "consecutive_failures": 3,
+    "last_error": "CAPTCHA challenge. Stock unknown.",
+    "next_check": "2027-01-02T00:31:00Z",
     "warned": true,
     "last_success": "2027-01-01T20:31:30Z"
   },
@@ -36,11 +36,11 @@
     "warned": true
   },
   "0702342386": {
-    "total_checks": 106,
+    "total_checks": 107,
     "successful_checks": 48,
-    "consecutive_failures": 0,
-    "last_error": null,
-    "next_check": "2027-01-01T22:30:00Z",
+    "consecutive_failures": 1,
+    "last_error": "CAPTCHA challenge. Stock unknown.",
+    "next_check": "2027-01-01T23:01:03Z",
     "last_success": "2027-01-01T22:15:58Z",
     "warned": false
   }
