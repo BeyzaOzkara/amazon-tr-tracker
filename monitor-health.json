@@ -1,10 +1,10 @@
 {
   "0702332984": {
-    "total_checks": 213,
+    "total_checks": 214,
     "successful_checks": 121,
-    "consecutive_failures": 3,
+    "consecutive_failures": 4,
     "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-02T09:30:59Z",
+    "next_check": "2027-01-02T13:31:02Z",
     "warned": true,
     "last_success": "2027-01-02T05:31:25Z"
   },
