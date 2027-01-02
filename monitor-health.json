@@ -36,12 +36,12 @@
     "warned": true
   },
   "0702342386": {
-    "total_checks": 118,
+    "total_checks": 119,
     "successful_checks": 56,
-    "consecutive_failures": 1,
+    "consecutive_failures": 2,
     "last_error": "CAPTCHA challenge. Stock unknown.",
-    "next_check": "2027-01-02T03:15:37Z",
+    "next_check": "2027-01-02T04:15:47Z",
     "last_success": "2027-01-02T02:30:51Z",
-    "warned": false
+    "warned": true
   }
 }
